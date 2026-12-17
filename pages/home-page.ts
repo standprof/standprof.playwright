@@ -4,11 +4,8 @@ import { EmailData } from '../models/emailData';
 
 export class HomePage extends CommonPage {
 
-  readonly page: Page;
-
   constructor(page: Page) {
     super(page);
-    this.page = page;
   }
 
   async goto() {
@@ -20,9 +17,9 @@ export class HomePage extends CommonPage {
   }
 
   async sendEmail(emailData: EmailData) {
-    await this.page.locator('[name=Name]').fill(emailData.name)
-    await this.page.locator('[name=Email]').fill(emailData.emailAddress)
-    await this.page.locator('[name=Details]').fill(emailData.details)
+    await this.page.locator('[name=name]').fill(emailData.name)
+    await this.page.locator('[name=email]').fill(emailData.emailAddress)
+    await this.page.locator('[name=details]').fill(emailData.details)
 
     await this.page.getByRole('button', { name: 'Send' }).click()
   }

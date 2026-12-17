@@ -3,7 +3,9 @@ import {
 	ChromiumBrowser,
 	chromium
 } from '@playwright/test'
-import { After, AfterAll, Before, BeforeAll } from '@cucumber/cucumber'
+import { After, AfterAll, Before, BeforeAll, setDefaultTimeout } from '@cucumber/cucumber'
+
+setDefaultTimeout(30_000)
 
 let browser: ChromiumBrowser
 
@@ -15,6 +17,7 @@ BeforeAll(async function() {
 Before(async function(this: ICustomWorld) {
   this.context = await browser.newContext({ viewport: null})
   this.page = await this.context.newPage()
+  this.page.setDefaultTimeout(3_000)
 });
 
 After(async function(this: ICustomWorld) {
