@@ -1,15 +1,18 @@
-import { IWorldOptions, World, setWorldConstructor } from '@cucumber/cucumber'
-import { BrowserContext, Page } from '@playwright/test'
+import { World, setWorldConstructor } from '@cucumber/cucumber';
+import type { IWorldOptions } from '@cucumber/cucumber';
+import type { BrowserContext, Page } from '@playwright/test';
+import type { HomePage } from '../../pages/home-page';
 
 export interface ICustomWorld extends World {
-	context?: BrowserContext
-	page?: Page
+  context?: BrowserContext;
+  page?: Page;
+  homePage?: HomePage;
 }
 
 export class CustomWorld extends World implements ICustomWorld {
-	constructor(options: IWorldOptions) {
-		super(options)
-	}
+  constructor(options: IWorldOptions) {
+    super(options);
+  }
 }
 
-setWorldConstructor(CustomWorld)
+setWorldConstructor(CustomWorld);

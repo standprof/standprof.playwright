@@ -1,5 +1,5 @@
-export class EmailData {
-    name!: string
-    emailAddress!: string
-    details!: string
+export interface EmailData {
+  name: string
+  emailAddress: string
+  details: string
 }
