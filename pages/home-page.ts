@@ -12,7 +12,7 @@ export class HomePage extends CommonPage {
   }
 
   async viewOurServices(): Promise<void> {
-    await this.page.getByText('VIEW OUR SERVICES').click();
+    await this.page.getByRole('link', { name: 'VIEW OUR SERVICES', exact: true }).click();
   }
 
   async sendEmail(emailData: EmailData): Promise<void> {
@@ -23,6 +23,6 @@ export class HomePage extends CommonPage {
   }
 
   async thankYouMessageIsDisplayed(text: string): Promise<void> {
-    await expect(this.page.locator('#contactFormResponseContainer')).toHaveText(text);
+    await expect(this.page.getByText(text, { exact: true })).toBeVisible();
   }
 }

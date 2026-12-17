@@ -8,7 +8,8 @@ export class CommonPage {
   }
 
   async sectionIsVisible(text: string): Promise<void> {
-    await this.page.locator('h2').filter({ hasText: text }).scrollIntoViewIfNeeded();
-    await expect(this.page.locator('h2').filter({ hasText: text })).toBeVisible();
+    const heading = this.page.getByRole('heading', { name: text, exact: true });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeVisible();
   }
 }
